@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تطبيق شيت جوجل المباشر</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2196F3">
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 15px; background: #f4f6f9; color: #333; }
+    .status-bar { padding: 10px; border-radius: 6px; text-align: center; font-weight: bold; margin-bottom: 15px; }
+    .online { background: #d4edda; color: #155724; }
+    .offline { background: #f8d7da; color: #721c24; }
+    .sync-status { background: #fff3cd; color: #856404; padding: 8px; border-radius: 4px; margin-bottom: 10px; font-size: 0.9em; display: none; }
+    
+    .card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 15px; }
+    input, button, select { width: 100%; padding: 10px; margin-top: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+    button { background: #2196F3; color: white; border: none; font-weight: bold; cursor: pointer; }
+    button:active { background: #1976D2; }
+    
+    .table-container { overflow-x: auto; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    table { width: 100%; border-collapse: collapse; min-width: 500px; }
+    th, td { padding: 10px; border-bottom: 1px solid #eee; text-align: right; }
+    th { background: #f8f9fa; }
+    .btn-edit { background: #ff9800; padding: 5px 10px; font-size: 0.8rem; width: auto; margin: 0; }
+  </style>
+</head>
+<body>
+
+  <div id="connectionStatus" class="status-bar online">جاري التحقق من الاتصال...</div>
+  <div id="syncStatus" class="sync-status">توجد تعديلات معلقة جاري مزامنتها...</div>
+
+  <div class="card">
+    <h3>إضافة / تعديل عنصر</h3>
+    <form id="dataForm">
+      <input type="hidden" id="rowIndex" value="">
+      <div id="formFields"></div>
+      <button type="submit" id="saveBtn">حفظ البيانات</button>
+      <button type="button" id="cancelBtn" style="background:#777; display:none; margin-top:5px;">إلغاء التعديل</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <input type="text" id="searchInput" placeholder="بحث في البيانات...">
+  </div>
+
+  <div class="table-container">
+    <table id="dataTable">
+      <thead><tr id="tableHeaders"></tr></thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
